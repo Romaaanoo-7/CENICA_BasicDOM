@@ -1,0 +1,73 @@
+<div id="banner"
+    style="border: 3px solid black; background-color: #ffffe0; padding: 20px; max-width: 800px; margin-bottom: 20px;">
+    <h2>Hi there! I'm Roman G. Cenica.</h2>
+    <ul id="exploration-list">
+        <li>Learn full-stack web development(Hopefully).</li>
+        <li>I would like to explore the 7 continents of this planet.</li>
+        <li>Explore different countries around the globe, whenever I get the chance to.</li>
+    </ul>
+</div>
+
+<div style="margin-bottom: 20px;">
+    <label for="new-item-input">Add New: </label>
+    <input type="text" id="new-item-input" placeholder="new hobby item">
+</div>
+
+<div style="display: flex; gap: 10px;">
+    <button id="btn-add" style="padding: 15px;">Add new item on the list</button>
+    <button id="btn-font" style="padding: 15px;">Change font family</button>
+    <button id="btn-bold" style="padding: 15px;">Make items bold</button>
+</div>
+
+<script>
+    // Event Listener for Adding New Items
+    // Grabs the value from the input bar/field
+    document.getElementById('btn-add').addEventListener('click', function () {
+        const inputField = document.getElementById('new-item-input');
+        const newItemText = inputField.value;
+
+        // Validation to prevent empty strings from being added
+        if (newItemText.trim() !== "") {
+            const list = document.getElementById('exploration-list');
+            const newListItem = document.createElement('li');
+
+            newListItem.textContent = newItemText;
+            list.appendChild(newListItem);
+
+            // automatically clear the input field after successful addition
+            inputField.value = "";
+        } else {
+            alert("Please enter a valid item to explore.");
+        }
+    });
+
+    //block of code  for Changing Font Family
+    // Selects all list items and toggles their font family to monospace
+    document.getElementById('btn-font').addEventListener('click', function () {
+        const listItems = document.querySelectorAll('#exploration-list li');
+
+        listItems.forEach(item => {
+            //the  Toggle between monospace font and the default font
+            if (item.style.fontFamily === "monospace") {
+                item.style.fontFamily = "initial";
+            } else {
+                item.style.fontFamily = "monospace";
+            }
+        });
+    });
+
+    //block of code for Toggling Bold Text
+    // Selects all list items and toggles their font-weight property
+    document.getElementById('btn-bold').addEventListener('click', function () {
+        const listItems = document.querySelectorAll('#exploration-list li');
+
+        listItems.forEach(item => {
+            // Toggles between bold and normal weight
+            if (item.style.fontWeight === "bold") {
+                item.style.fontWeight = "normal";
+            } else {
+                item.style.fontWeight = "bold";
+            }
+        });
+    });
+</script>

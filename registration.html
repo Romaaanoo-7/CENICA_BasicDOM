@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <style>
+        /* standard centered form layout */
+        body {
+            display: flex;
+            justify-content: center;
+            margin-top: 100px;
+            font-family: 'Times New Roman', serif;
+            /* Matching prof's visual style */
+        }
+
+        .form-box {
+            padding: 20px;
+            width: 350px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.2em;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            font-size: 1.2em;
+            box-sizing: border-box;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            font-size: 1.5em;
+            background: #f0f0f0;
+            border: 1px solid #000;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #e0e0e0;
+        }
+
+        /* error message styling */
+        #error-msg {
+            color: red;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="form-box">
+        <div id="error-msg"></div>
+
+        <div class="input-group">
+            <label for="user">Username:</label>
+            <input type="text" id="user">
+        </div>
+        <div class="input-group">
+            <label for="pass">Password:</label>
+            <input type="password" id="pass">
+        </div>
+        <button id="register-btn">Submit</button>
+    </div>
+
+    <script>
+        // grab dom elements
+        const btn = document.getElementById('register-btn');
+        const userInput = document.getElementById('user');
+        const passInput = document.getElementById('pass');
+        const errorMsg = document.getElementById('error-msg');
+
+        btn.addEventListener('click', () => {
+            const user = userInput.value;
+            const pass = passInput.value;
+            let errors = [];
+
+            // Log to console exactly like the professor's video
+            console.log("Username: " + user);
+            console.log("Password: " + pass);
+
+            // req 1: check length
+            if (pass.length < 8) {
+                errors.push("- Password must be at least 8 characters.");
+            }
+
+            // req 2: check if string consists entirely of digits using regex
+            if (/^\d+$/.test(pass)) {
+                errors.push("- Password cannot consist only of integers.");
+            }
+
+            // req 3: check for at least one uppercase and one lowercase letter
+            const hasUpper = /[A-Z]/.test(pass);
+            const hasLower = /[a-z]/.test(pass);
+            if (!(hasUpper && hasLower)) {
+                errors.push("- Password must have both uppercase and lowercase characters.");
+            }
+
+            // display errors if any exist, otherwise proceed
+            if (errors.length > 0) {
+                errorMsg.innerHTML = errors.join('<br>');
+                errorMsg.style.display = 'block';
+            } else {
+                errorMsg.style.display = 'none';
+                alert("Validation passed.");
+            }
+        });
+    </script>
+</body>
+
+</html>

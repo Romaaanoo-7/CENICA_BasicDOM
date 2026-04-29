@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventory System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+        h1 {
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: inline-block;
+            width: 80px;
+            font-size: 1.2em;
+        }
+
+        .form-group input[type="text"],
+        .form-group input[type="number"] {
+            padding: 5px;
+            font-size: 1.1em;
+            width: 200px;
+        }
+
+        .action-btn {
+            padding: 8px 20px;
+            font-size: 1.2em;
+            cursor: pointer;
+            background-color: #f0f0f0;
+            border: 1px solid #777;
+            margin-bottom: 20px;
+            margin-right: 10px;
+        }
+
+        .action-btn:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* Table Styling */
+        table {
+            border-collapse: collapse;
+            width: 350px;
+            display: none;
+            /* Hidden by default */
+            margin-top: 20px;
+        }
+
+        th,
+        td {
+            border: 1px solid black;
+            padding: 5px;
+            text-align: left;
+            font-size: 1.2em;
+        }
+
+        th {
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .edit-input {
+            width: 90%;
+            font-size: 1em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Inventory System</h1>
+
+    <div class="form-group">
+        <label for="item">Item:</label>
+        <input type="text" id="item">
+    </div>
+
+    <div class="form-group">
+        <label for="quantity">Quantity:</label>
+        <input type="number" id="quantity">
+    </div>
+
+    <div>
+        <button id="submit-btn" class="action-btn">Submit</button>
+        <button id="toggle-table-btn" class="action-btn">View Table</button>
+    </div>
+
+    <table id="inventory-table">
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Quantity</th>
+            </tr>
+        </thead>
+        <tbody id="table-body">
+        </tbody>
+    </table>
+
+    <script>
+        // DOM Elements
+        const submitBtn = document.getElementById('submit-btn');
+        const toggleBtn = document.getElementById('toggle-table-btn');
+        const itemInput = document.getElementById('item');
+        const qtyInput = document.getElementById('quantity');
+        const inventoryTable = document.getElementById('inventory-table');
+        const tableBody = document.getElementById('table-body');
+
+        // Toggle table visibility with a button instead of a checkbox
+        toggleBtn.addEventListener('click', function () {
+            // Check current display state
+            if (inventoryTable.style.display === 'none' || inventoryTable.style.display === '') {
+                inventoryTable.style.display = 'table';
+                this.textContent = 'Hide Table'; // Update button text for better UX
+            } else {
+                inventoryTable.style.display = 'none';
+                this.textContent = 'View Table';
+            }
+        });
+
+        // Add new item to table
+        submitBtn.addEventListener('click', function () {
+            const itemVal = itemInput.value.trim();
+            const qtyVal = qtyInput.value.trim();
+
+            if (itemVal === "" || qtyVal === "") {
+                alert("Please fill in both item and quantity.");
+                return;
+            }
+
+            const tr = document.createElement('tr');
+
+            const tdItem = document.createElement('td');
+            tdItem.textContent = itemVal;
+
+            const tdQty = document.createElement('td');
+            tdQty.textContent = qtyVal;
+            tdQty.className = 'editable-qty';
+
+            tr.appendChild(tdItem);
+            tr.appendChild(tdQty);
+            tableBody.appendChild(tr);
+
+            itemInput.value = '';
+            qtyInput.value = '';
+        });
+
+        // Event delegation for double-clicking quantity to edit
+        tableBody.addEventListener('dblclick', function (e) {
+            if (e.target && e.target.classList.contains('editable-qty')) {
+                const currentCell = e.target;
+                const currentQty = currentCell.textContent;
+
+                currentCell.innerHTML = `<input type="number" class="edit-input" value="${currentQty}">`;
+
+                const inputField = currentCell.querySelector('input');
+                inputField.focus();
+
+                inputField.addEventListener('blur', function () {
+                    currentCell.textContent = this.value;
+                });
+
+                inputField.addEventListener('keypress', function (event) {
+                    if (event.key === 'Enter') {
+                        currentCell.textContent = this.value;
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

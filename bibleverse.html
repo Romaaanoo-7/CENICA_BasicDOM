@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bible Verse Activity</title>
+
+    <style>
+        /* base styling to make it look like an old scroll or parchment */
+        body {
+            background-color: #eaddcf;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Times New Roman', Times, serif;
+            transition: 0.3s;
+        }
+
+        /* main container for the verse */
+        .verse-card {
+            background: #f4ebd8;
+            border: 2px solid #5a4634;
+            padding: 40px;
+            border-radius: 5px;
+            text-align: center;
+            max-width: 500px;
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.2);
+            transition: 0.3s;
+        }
+
+        .verse-text {
+            font-size: 24px;
+            font-style: italic;
+            color: #2c1e16;
+        }
+
+        .reference {
+            margin-top: 15px;
+            font-weight: bold;
+            font-size: 18px;
+            color: #5a4634;
+        }
+
+        /* button styles */
+        #toggle-btn {
+            margin-top: 25px;
+            padding: 8px 16px;
+            background-color: #5a4634;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        #toggle-btn:hover {
+            background-color: #3b2d22;
+        }
+
+        /* dark mode classes triggered by js */
+        .dark-mode-body {
+            background-color: #1a1a1a;
+        }
+
+        .dark-mode-card {
+            background-color: #2d2d2d;
+            border-color: #d4af37;
+            /* gold border for contrast */
+        }
+
+        .dark-mode-text {
+            color: #e0e0e0;
+        }
+
+        .dark-mode-ref {
+            color: #d4af37;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="verse-card" id="card">
+        <p class="verse-text" id="text">"Therefore do not worry about tomorrow, for tomorrow will worry about itself.
+            Each day has enough trouble of its own."</p>
+        <p class="reference" id="ref">- Matthew 6:34</p>
+
+        <button id="toggle-btn">Reading Mode</button>
+    </div>
+
+    <script>
+        // grab elements from the DOM
+        const btn = document.getElementById('toggle-btn');
+        const body = document.body;
+        const card = document.getElementById('card');
+        const text = document.getElementById('text');
+        const ref = document.getElementById('ref');
+
+        // toggle dark mode on button click
+        btn.addEventListener('click', function () {
+            body.classList.toggle('dark-mode-body');
+            card.classList.toggle('dark-mode-card');
+            text.classList.toggle('dark-mode-text');
+            ref.classList.toggle('dark-mode-ref');
+
+            // change button text depending on current mode
+            if (body.classList.contains('dark-mode-body')) {
+                btn.textContent = "Light Mode";
+            } else {
+                btn.textContent = "Reading Mode";
+            }
+        });
+    </script>
+</body>
+
+</html>
